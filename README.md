@@ -181,7 +181,17 @@ I am **Aji Mukti Laksono, S.Kom**, a **Software Engineer & Full-Stack Web Develo
 
 ---
 
-### 📊 GitHub Telemetry & Contribution Activity
+### 🌌 Live ASCII Engine &amp; GitHub Telemetry
+
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/ascii-core-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/ascii-core-light.svg" />
+    <img alt="Live Animated ASCII Digital Rain & Antigravity Core" src="./assets/ascii-core-dark.svg" width="100%" />
+  </picture>
+</div>
+
+<br />
 
 <div align="center">
   <picture>
