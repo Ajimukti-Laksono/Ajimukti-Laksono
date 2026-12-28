@@ -1,0 +1,632 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 456" width="100%" height="100%" role="img" aria-label="Animated Mechanical Keyboard Tech Stack and Live Tech Talk Console">
+  <defs>
+    <linearGradient id="caseGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#111827" />
+      <stop offset="100%" stop-color="#090D16" />
+    </linearGradient>
+    <linearGradient id="spaceRgb" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="50%" stop-color="#818CF8" />
+      <stop offset="100%" stop-color="#10B981" />
+    </linearGradient>
+    <linearGradient id="oledBorder" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.5" />
+      <stop offset="50%" stop-color="#818CF8" stop-opacity="0.4" />
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0.5" />
+    </linearGradient>
+    <radialGradient id="knobGrad" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#475569" />
+      <stop offset="100%" stop-color="#0F172A" />
+    </radialGradient>
+  </defs>
+
+  <style>
+    .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace; }
+
+    /* Realistic Mechanical Switch Tactile Depression (5px travel + crisp spring return) */
+    @keyframes keyPress {
+      0%, 100% { transform: translateY(0px); }
+      2.2% { transform: translateY(5px); }
+      5.5% { transform: translateY(0px); }
+    }
+
+    /* QMK / VIA Reactive Per-Key RGB Matrix Glow */
+    @keyframes rgbGlow {
+      0%, 100% { opacity: 0; }
+      2.2% { opacity: 0.85; }
+      11% { opacity: 0; }
+    }
+
+    /* 4-Stage Live OLED Tech Talk Display Synced With Row Clicks (16s total cycle) */
+    @keyframes talk1 {
+      0%, 23% { opacity: 1; transform: translateY(0px); }
+      25%, 98% { opacity: 0; transform: translateY(-4px); }
+      100% { opacity: 1; transform: translateY(0px); }
+    }
+    @keyframes talk2 {
+      0%, 23% { opacity: 0; transform: translateY(4px); }
+      25%, 48% { opacity: 1; transform: translateY(0px); }
+      50%, 100% { opacity: 0; transform: translateY(-4px); }
+    }
+    @keyframes talk3 {
+      0%, 48% { opacity: 0; transform: translateY(4px); }
+      50%, 73% { opacity: 1; transform: translateY(0px); }
+      75%, 100% { opacity: 0; transform: translateY(-4px); }
+    }
+    @keyframes talk4 {
+      0%, 73% { opacity: 0; transform: translateY(4px); }
+      75%, 98% { opacity: 1; transform: translateY(0px); }
+      100% { opacity: 0; transform: translateY(-4px); }
+    }
+
+    @keyframes eqBar1 { 0%, 100% { transform: scaleY(0.35); } 50% { transform: scaleY(1); } }
+    @keyframes eqBar2 { 0%, 100% { transform: scaleY(0.95); } 50% { transform: scaleY(0.25); } }
+    @keyframes eqBar3 { 0%, 100% { transform: scaleY(0.5); } 40% { transform: scaleY(1); } 80% { transform: scaleY(0.3); } }
+    @keyframes blinkCur { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    @keyframes knobSpin {
+      0%, 100% { transform: rotate(-18deg); }
+      50% { transform: rotate(28deg); }
+    }
+
+    .t1 { animation: talk1 16s ease-in-out infinite; }
+    .t2 { animation: talk2 16s ease-in-out infinite; }
+    .t3 { animation: talk3 16s ease-in-out infinite; }
+    .t4 { animation: talk4 16s ease-in-out infinite; }
+    .cur { animation: blinkCur 0.9s step-end infinite; }
+    .eq1 { animation: eqBar1 0.65s ease-in-out infinite; }
+    .eq2 { animation: eqBar2 0.55s ease-in-out infinite; }
+    .eq3 { animation: eqBar3 0.75s ease-in-out infinite; }
+    .eq4 { animation: eqBar1 0.50s ease-in-out infinite 0.2s; }
+    .knob { animation: knobSpin 8s ease-in-out infinite; }
+
+    .p-esc { animation: keyPress 16s cubic-bezier(0.2, 0.8, 0.2, 1) infinite 14.20s; }
+    .g-esc { animation: rgbGlow 16s ease-out infinite 14.20s; }
+    .p-react { animation: keyPress 16s cubic-bezier(0.2, 0.8, 0.2, 1) infinite 0.30s; }
+    .g-react { animation: rgbGlow 16s ease-out infinite 0.30s; }
+    .p-next { animation: keyPress 16s cubic-bezier(0.2, 0.8, 0.2, 1) infinite 0.85s; }
+    .g-next { animation: rgbGlow 16s ease-out infinite 0.85s; }
+    .p-ts { animation: keyPress 16s cubic-bezier(0.2, 0.8, 0.2, 1) infinite 1.40s; }
+    .g-ts { animation: rgbGlow 16s ease-out infinite 1.40s; }
+    .p-js { animation: keyPress 16s cubic-bezier(0.2, 0.8, 0.2, 1) infinite 1.95s; }
+    .g-js { animation: rgbGlow 16s ease-out infinite 1.95s; }
+    .p-tw { animation: keyPress 16s cubic-bezier(0.2, 0.8, 0.2, 1) infinite 2.50s; }
+    .g-tw { animation: rgbGlow 16s ease-out infinite 2.50s; }
+    .p-vite { animation: keyPress 16s cubic-bezier(0.2, 0.8, 0.2, 1) infinite 3.05s; }
+    .g-vite { animation: rgbGlow 16s ease-out infinite 3.05s; }
+    .p-tab { animation: keyPress 16s cubic-bezier(0.2, 0.8, 0.2, 1) infinite 4.15s; }
+    .g-tab { animation: rgbGlow 16s ease-out infinite 4.15s; }
+    .p-fastapi { animation: keyPress 16s cubic-bezier(0.2, 0.8, 0.2, 1) infinite 4.55s; }
+    .g-fastapi { animation: rgbGlow 16s ease-out infinite 4.55s; }
+    .p-python { animation: keyPress 16s cubic-bezier(0.2, 0.8, 0.2, 1) infinite 5.10s; }
+    .g-python { animation: rgbGlow 16s ease-out infinite 5.10s; }
+    .p-laravel { animation: keyPress 16s cubic-bezier(0.2, 0.8, 0.2, 1) infinite 5.65s; }
+    .g-laravel { animation: rgbGlow 16s ease-out infinite 5.65s; }
+    .p-php { animation: keyPress 16s cubic-bezier(0.2, 0.8, 0.2, 1) infinite 6.20s; }
+    .g-php { animation: rgbGlow 16s ease-out infinite 6.20s; }
+    .p-node { animation: keyPress 16s cubic-bezier(0.2, 0.8, 0.2, 1) infinite 6.75s; }
+    .g-node { animation: rgbGlow 16s ease-out infinite 6.75s; }
+    .p-sse { animation: keyPress 16s cubic-bezier(0.2, 0.8, 0.2, 1) infinite 7.30s; }
+    .g-sse { animation: rgbGlow 16s ease-out infinite 7.30s; }
+    .p-caps { animation: keyPress 16s cubic-bezier(0.2, 0.8, 0.2, 1) infinite 8.15s; }
+    .g-caps { animation: rgbGlow 16s ease-out infinite 8.15s; }
+    .p-mysql { animation: keyPress 16s cubic-bezier(0.2, 0.8, 0.2, 1) infinite 8.60s; }
+    .g-mysql { animation: rgbGlow 16s ease-out infinite 8.60s; }
+    .p-prisma { animation: keyPress 16s cubic-bezier(0.2, 0.8, 0.2, 1) infinite 9.15s; }
+    .g-prisma { animation: rgbGlow 16s ease-out infinite 9.15s; }
+    .p-docker { animation: keyPress 16s cubic-bezier(0.2, 0.8, 0.2, 1) infinite 9.70s; }
+    .g-docker { animation: rgbGlow 16s ease-out infinite 9.70s; }
+    .p-git { animation: keyPress 16s cubic-bezier(0.2, 0.8, 0.2, 1) infinite 10.25s; }
+    .g-git { animation: rgbGlow 16s ease-out infinite 10.25s; }
+    .p-fire { animation: keyPress 16s cubic-bezier(0.2, 0.8, 0.2, 1) infinite 10.80s; }
+    .g-fire { animation: rgbGlow 16s ease-out infinite 10.80s; }
+    .p-enter { animation: keyPress 16s cubic-bezier(0.2, 0.8, 0.2, 1) infinite 11.40s; }
+    .g-enter { animation: rgbGlow 16s ease-out infinite 11.40s; }
+    .p-ctrl { animation: keyPress 16s cubic-bezier(0.2, 0.8, 0.2, 1) infinite 12.20s; }
+    .g-ctrl { animation: rgbGlow 16s ease-out infinite 12.20s; }
+    .p-cmd { animation: keyPress 16s cubic-bezier(0.2, 0.8, 0.2, 1) infinite 12.60s; }
+    .g-cmd { animation: rgbGlow 16s ease-out infinite 12.60s; }
+    .p-alt { animation: keyPress 16s cubic-bezier(0.2, 0.8, 0.2, 1) infinite 13.00s; }
+    .g-alt { animation: rgbGlow 16s ease-out infinite 13.00s; }
+    .p-space { animation: keyPress 16s cubic-bezier(0.2, 0.8, 0.2, 1) infinite 13.45s; }
+    .g-space { animation: rgbGlow 16s ease-out infinite 13.45s; }
+    .p-fn { animation: keyPress 16s cubic-bezier(0.2, 0.8, 0.2, 1) infinite 14.65s; }
+    .g-fn { animation: rgbGlow 16s ease-out infinite 14.65s; }
+    .p-spec { animation: keyPress 16s cubic-bezier(0.2, 0.8, 0.2, 1) infinite 15.05s; }
+    .g-spec { animation: rgbGlow 16s ease-out infinite 15.05s; }
+    .p-arr { animation: keyPress 16s cubic-bezier(0.2, 0.8, 0.2, 1) infinite 15.45s; }
+    .g-arr { animation: rgbGlow 16s ease-out infinite 15.45s; }
+  </style>
+
+  <!-- Coiled USB-C Aviator Connector Stub at Top Center -->
+  <rect x="582" y="0" width="36" height="14" rx="4" fill="#334155" stroke="#475569" stroke-width="1" />
+  <rect x="590" y="3" width="20" height="4" rx="2" fill="#38BDF8" />
+
+  <!-- Outer CNC Aluminum Mechanical Keyboard Chassis -->
+  <rect x="16" y="12" width="1168" height="436" rx="24" fill="url(#caseGrad)" stroke="#1E293B" stroke-width="2" />
+  <!-- Inner Anodized Bevel Frame -->
+  <rect x="26" y="20" width="1148" height="420" rx="18" fill="none" stroke="#38BDF8" stroke-opacity="0.16" stroke-width="1" />
+
+  <!-- 4 Corner CNC Hex Screws -->
+  <circle cx="36" cy="30" r="4.5" fill="#334155" /><circle cx="36" cy="30" r="1.8" fill="#0F172A" />
+  <circle cx="1164" cy="30" r="4.5" fill="#334155" /><circle cx="1164" cy="30" r="1.8" fill="#0F172A" />
+  <circle cx="36" cy="428" r="4.5" fill="#334155" /><circle cx="36" cy="428" r="1.8" fill="#0F172A" />
+  <circle cx="1164" cy="428" r="4.5" fill="#334155" /><circle cx="1164" cy="428" r="1.8" fill="#0F172A" />
+
+  <!-- TOP BEZEL: Built-In Wide OLED "Tech Talk" Console Display -->
+  <rect x="44" y="28" width="978" height="80" rx="12" fill="#050811" stroke="url(#oledBorder)" stroke-width="1.5" />
+  <!-- OLED Status Header -->
+  <circle cx="64" cy="47" r="4" fill="#10B981" />
+  <text x="76" y="51" class="mono" font-size="10.5" font-weight="700" fill="#38BDF8" letter-spacing="0.8">AJI-75 TACTILE DECK  •  LIVE TECH TALK CONSOLE</text>
+  <text x="930" y="51" text-anchor="end" class="mono" font-size="10.5" fill="#64748B">SWITCH: 65g TACTILE  |  1000Hz</text>
+  <line x1="58" y1="60" x2="940" y2="60" stroke="#1E293B" stroke-width="1" />
+
+  <!-- 4 Synced Rotating Tech Talk Messages -->
+  <g class="t1">
+    <text x="60" y="86" class="mono" font-size="13" fill="#E2E8F0">
+      <tspan fill="#38BDF8" font-weight="700">[FRONTEND]</tspan> <tspan fill="#94A3B8">▸</tspan> Crafting reactive 60fps UIs with <tspan fill="#38BDF8" font-weight="600">React 18, Next.js 14, TypeScript &amp; Tailwind</tspan><tspan class="cur" fill="#38BDF8"> ▋</tspan>
+    </text>
+  </g>
+  <g class="t2">
+    <text x="60" y="86" class="mono" font-size="13" fill="#E2E8F0">
+      <tspan fill="#10B981" font-weight="700">[BACKEND ]</tspan> <tspan fill="#94A3B8">▸</tspan> Engineering decoupled APIs &amp; ARAS engines with <tspan fill="#34D399" font-weight="600">FastAPI, NumPy &amp; Laravel</tspan><tspan class="cur" fill="#10B981"> ▋</tspan>
+    </text>
+  </g>
+  <g class="t3">
+    <text x="60" y="86" class="mono" font-size="13" fill="#E2E8F0">
+      <tspan fill="#818CF8" font-weight="700">[DATA/OPS]</tspan> <tspan fill="#94A3B8">▸</tspan> Streaming real-time telemetry with <tspan fill="#818CF8" font-weight="600">SSE, Webhooks, MySQL, Prisma &amp; Docker</tspan><tspan class="cur" fill="#818CF8"> ▋</tspan>
+    </text>
+  </g>
+  <g class="t4">
+    <text x="60" y="86" class="mono" font-size="13" fill="#E2E8F0">
+      <tspan fill="#F59E0B" font-weight="700">[CRAFT   ]</tspan> <tspan fill="#94A3B8">▸</tspan> Clean architecture + spec-driven workflows <tspan fill="#34D399" font-weight="600">→ shipping real user impact ✓</tspan><tspan class="cur" fill="#F59E0B"> ▋</tspan>
+    </text>
+  </g>
+
+  <!-- OLED Tactile Equalizer Visualizer Bars (anchored at bottom baseline y=92) -->
+  <g transform="translate(954, 92)"><g class="eq1"><rect x="0" y="-26" width="6" height="26" rx="2" fill="#38BDF8" /></g></g>
+  <g transform="translate(965, 92)"><g class="eq2"><rect x="0" y="-26" width="6" height="26" rx="2" fill="#818CF8" /></g></g>
+  <g transform="translate(976, 92)"><g class="eq3"><rect x="0" y="-26" width="6" height="26" rx="2" fill="#10B981" /></g></g>
+  <g transform="translate(987, 92)"><g class="eq4"><rect x="0" y="-26" width="6" height="26" rx="2" fill="#C084FC" /></g></g>
+  <g transform="translate(998, 92)"><g class="eq2"><rect x="0" y="-26" width="6" height="26" rx="2" fill="#38BDF8" /></g></g>
+
+  <!-- Status LEDs & CNC Rotary Encoder Knob (Top Right) -->
+  <g transform="translate(1036, 36)">
+    <circle cx="8" cy="10" r="3.5" fill="#10B981" /><text x="18" y="13.5" class="mono" font-size="9.5" font-weight="700" fill="#94A3B8">BUILD</text>
+    <circle cx="8" cy="30" r="3.5" fill="#38BDF8" /><text x="18" y="33.5" class="mono" font-size="9.5" font-weight="700" fill="#94A3B8">ASYNC</text>
+    <circle cx="8" cy="50" r="3.5" fill="#A855F7" /><text x="18" y="53.5" class="mono" font-size="9.5" font-weight="700" fill="#94A3B8">RGB</text>
+  </g>
+  <g transform="translate(1126, 68)">
+    <circle cx="0" cy="0" r="33" fill="#050811" stroke="#1E293B" stroke-width="1.5" />
+    <g class="knob">
+      <circle cx="0" cy="0" r="27" fill="url(#knobGrad)" stroke="#64748B" stroke-width="1.5" />
+      <circle cx="0" cy="0" r="21" fill="none" stroke="#94A3B8" stroke-dasharray="3 3" stroke-width="1" opacity="0.5" />
+      <rect x="-1.5" y="-23" width="3" height="11" rx="1.5" fill="#38BDF8" />
+    </g>
+  </g>
+
+  <!-- Recessed Switch Plate Housing -->
+  <rect x="44" y="120" width="1112" height="314" rx="14" fill="#050811" stroke="#1E293B" stroke-width="1.5" />
+
+  <!-- 3D Animated Clicking Mechanical Keycaps -->
+  <g transform="translate(56, 134)">
+    <!-- Switch Socket Shadow & Reactive RGB Underglow -->
+    <rect x="0" y="6" width="92" height="56" rx="11" fill="#020617" opacity="0.65" />
+    <rect class="g-esc" x="-2" y="3" width="96" height="60" rx="13" fill="#F43F5E" opacity="0" />
+    <!-- Moving 3D Keycap Top -->
+    <g class="p-esc">
+      <!-- 3D Skirt / Side Wall -->
+      <rect x="0" y="4" width="92" height="54" rx="10" fill="#9F1239" stroke="#FB7185" stroke-width="1" />
+      <!-- Concave Top Dish -->
+      <rect x="4" y="1" width="84" height="47" rx="8" fill="#E11D48" stroke="#475569" stroke-opacity="0.35" stroke-width="1" />
+        <circle cx="78" cy="14" r="3.5" fill="#F43F5E" />
+        <text x="14" y="25" class="sans" font-size="12.5" font-weight="800" fill="#FFFFFF" letter-spacing="0.2">ESC</text>
+        <text x="14" y="43" class="mono" font-size="9.5" font-weight="600" fill="#FFE4E6" letter-spacing="0.3">DECK</text>
+    </g>
+  </g>
+  <g transform="translate(158, 134)">
+    <!-- Switch Socket Shadow & Reactive RGB Underglow -->
+    <rect x="0" y="6" width="166" height="56" rx="11" fill="#020617" opacity="0.65" />
+    <rect class="g-react" x="-2" y="3" width="170" height="60" rx="13" fill="#38BDF8" opacity="0" />
+    <!-- Moving 3D Keycap Top -->
+    <g class="p-react">
+      <!-- 3D Skirt / Side Wall -->
+      <rect x="0" y="4" width="166" height="54" rx="10" fill="#0F172A" stroke="#334155" stroke-width="1" />
+      <!-- Concave Top Dish -->
+      <rect x="4" y="1" width="158" height="47" rx="8" fill="#1E293B" stroke="#475569" stroke-opacity="0.35" stroke-width="1" />
+        <circle cx="152" cy="14" r="3.5" fill="#38BDF8" />
+        <text x="14" y="25" class="sans" font-size="12.5" font-weight="800" fill="#F8FAFC" letter-spacing="0.2">REACT 18</text>
+        <text x="14" y="43" class="mono" font-size="9.5" font-weight="600" fill="#94A3B8" letter-spacing="0.3">SPA • UI</text>
+    </g>
+  </g>
+  <g transform="translate(334, 134)">
+    <!-- Switch Socket Shadow & Reactive RGB Underglow -->
+    <rect x="0" y="6" width="166" height="56" rx="11" fill="#020617" opacity="0.65" />
+    <rect class="g-next" x="-2" y="3" width="170" height="60" rx="13" fill="#818CF8" opacity="0" />
+    <!-- Moving 3D Keycap Top -->
+    <g class="p-next">
+      <!-- 3D Skirt / Side Wall -->
+      <rect x="0" y="4" width="166" height="54" rx="10" fill="#0F172A" stroke="#334155" stroke-width="1" />
+      <!-- Concave Top Dish -->
+      <rect x="4" y="1" width="158" height="47" rx="8" fill="#1E293B" stroke="#475569" stroke-opacity="0.35" stroke-width="1" />
+        <circle cx="152" cy="14" r="3.5" fill="#818CF8" />
+        <text x="14" y="25" class="sans" font-size="12.5" font-weight="800" fill="#F8FAFC" letter-spacing="0.2">NEXT.JS 14</text>
+        <text x="14" y="43" class="mono" font-size="9.5" font-weight="600" fill="#94A3B8" letter-spacing="0.3">SSR • APP</text>
+    </g>
+  </g>
+  <g transform="translate(510, 134)">
+    <!-- Switch Socket Shadow & Reactive RGB Underglow -->
+    <rect x="0" y="6" width="166" height="56" rx="11" fill="#020617" opacity="0.65" />
+    <rect class="g-ts" x="-2" y="3" width="170" height="60" rx="13" fill="#3B82F6" opacity="0" />
+    <!-- Moving 3D Keycap Top -->
+    <g class="p-ts">
+      <!-- 3D Skirt / Side Wall -->
+      <rect x="0" y="4" width="166" height="54" rx="10" fill="#0F172A" stroke="#334155" stroke-width="1" />
+      <!-- Concave Top Dish -->
+      <rect x="4" y="1" width="158" height="47" rx="8" fill="#1E293B" stroke="#475569" stroke-opacity="0.35" stroke-width="1" />
+        <circle cx="152" cy="14" r="3.5" fill="#3B82F6" />
+        <text x="14" y="25" class="sans" font-size="12.5" font-weight="800" fill="#F8FAFC" letter-spacing="0.2">TYPESCRIPT</text>
+        <text x="14" y="43" class="mono" font-size="9.5" font-weight="600" fill="#94A3B8" letter-spacing="0.3">STRICT TS</text>
+    </g>
+  </g>
+  <g transform="translate(686, 134)">
+    <!-- Switch Socket Shadow & Reactive RGB Underglow -->
+    <rect x="0" y="6" width="156" height="56" rx="11" fill="#020617" opacity="0.65" />
+    <rect class="g-js" x="-2" y="3" width="160" height="60" rx="13" fill="#FACC15" opacity="0" />
+    <!-- Moving 3D Keycap Top -->
+    <g class="p-js">
+      <!-- 3D Skirt / Side Wall -->
+      <rect x="0" y="4" width="156" height="54" rx="10" fill="#0F172A" stroke="#334155" stroke-width="1" />
+      <!-- Concave Top Dish -->
+      <rect x="4" y="1" width="148" height="47" rx="8" fill="#1E293B" stroke="#475569" stroke-opacity="0.35" stroke-width="1" />
+        <circle cx="142" cy="14" r="3.5" fill="#FACC15" />
+        <text x="14" y="25" class="sans" font-size="12.5" font-weight="800" fill="#F8FAFC" letter-spacing="0.2">JAVASCRIPT</text>
+        <text x="14" y="43" class="mono" font-size="9.5" font-weight="600" fill="#94A3B8" letter-spacing="0.3">ES6+ CORE</text>
+    </g>
+  </g>
+  <g transform="translate(852, 134)">
+    <!-- Switch Socket Shadow & Reactive RGB Underglow -->
+    <rect x="0" y="6" width="156" height="56" rx="11" fill="#020617" opacity="0.65" />
+    <rect class="g-tw" x="-2" y="3" width="160" height="60" rx="13" fill="#06B6D4" opacity="0" />
+    <!-- Moving 3D Keycap Top -->
+    <g class="p-tw">
+      <!-- 3D Skirt / Side Wall -->
+      <rect x="0" y="4" width="156" height="54" rx="10" fill="#0F172A" stroke="#334155" stroke-width="1" />
+      <!-- Concave Top Dish -->
+      <rect x="4" y="1" width="148" height="47" rx="8" fill="#1E293B" stroke="#475569" stroke-opacity="0.35" stroke-width="1" />
+        <circle cx="142" cy="14" r="3.5" fill="#06B6D4" />
+        <text x="14" y="25" class="sans" font-size="12.5" font-weight="800" fill="#F8FAFC" letter-spacing="0.2">TAILWIND</text>
+        <text x="14" y="43" class="mono" font-size="9.5" font-weight="600" fill="#94A3B8" letter-spacing="0.3">DESIGN SYS</text>
+    </g>
+  </g>
+  <g transform="translate(1018, 134)">
+    <!-- Switch Socket Shadow & Reactive RGB Underglow -->
+    <rect x="0" y="6" width="126" height="56" rx="11" fill="#020617" opacity="0.65" />
+    <rect class="g-vite" x="-2" y="3" width="130" height="60" rx="13" fill="#A855F7" opacity="0" />
+    <!-- Moving 3D Keycap Top -->
+    <g class="p-vite">
+      <!-- 3D Skirt / Side Wall -->
+      <rect x="0" y="4" width="126" height="54" rx="10" fill="#0F172A" stroke="#334155" stroke-width="1" />
+      <!-- Concave Top Dish -->
+      <rect x="4" y="1" width="118" height="47" rx="8" fill="#1E293B" stroke="#475569" stroke-opacity="0.35" stroke-width="1" />
+        <circle cx="112" cy="14" r="3.5" fill="#A855F7" />
+        <text x="14" y="25" class="sans" font-size="12.5" font-weight="800" fill="#F8FAFC" letter-spacing="0.2">VITE ⚡</text>
+        <text x="14" y="43" class="mono" font-size="9.5" font-weight="600" fill="#94A3B8" letter-spacing="0.3">FAST HMR</text>
+    </g>
+  </g>
+  <g transform="translate(56, 210)">
+    <!-- Switch Socket Shadow & Reactive RGB Underglow -->
+    <rect x="0" y="6" width="116" height="56" rx="11" fill="#020617" opacity="0.65" />
+    <rect class="g-tab" x="-2" y="3" width="120" height="60" rx="13" fill="#64748B" opacity="0" />
+    <!-- Moving 3D Keycap Top -->
+    <g class="p-tab">
+      <!-- 3D Skirt / Side Wall -->
+      <rect x="0" y="4" width="116" height="54" rx="10" fill="#0B1120" stroke="#26334D" stroke-width="1" />
+      <!-- Concave Top Dish -->
+      <rect x="4" y="1" width="108" height="47" rx="8" fill="#141D2E" stroke="#475569" stroke-opacity="0.35" stroke-width="1" />
+        <circle cx="102" cy="14" r="3.5" fill="#64748B" />
+        <text x="14" y="25" class="sans" font-size="12.5" font-weight="800" fill="#F8FAFC" letter-spacing="0.2">TAB ⇥</text>
+        <text x="14" y="43" class="mono" font-size="9.5" font-weight="600" fill="#94A3B8" letter-spacing="0.3">API LAYER</text>
+    </g>
+  </g>
+  <g transform="translate(182, 210)">
+    <!-- Switch Socket Shadow & Reactive RGB Underglow -->
+    <rect x="0" y="6" width="158" height="56" rx="11" fill="#020617" opacity="0.65" />
+    <rect class="g-fastapi" x="-2" y="3" width="162" height="60" rx="13" fill="#10B981" opacity="0" />
+    <!-- Moving 3D Keycap Top -->
+    <g class="p-fastapi">
+      <!-- 3D Skirt / Side Wall -->
+      <rect x="0" y="4" width="158" height="54" rx="10" fill="#0F172A" stroke="#334155" stroke-width="1" />
+      <!-- Concave Top Dish -->
+      <rect x="4" y="1" width="150" height="47" rx="8" fill="#1E293B" stroke="#475569" stroke-opacity="0.35" stroke-width="1" />
+        <circle cx="144" cy="14" r="3.5" fill="#10B981" />
+        <text x="14" y="25" class="sans" font-size="12.5" font-weight="800" fill="#F8FAFC" letter-spacing="0.2">FASTAPI</text>
+        <text x="14" y="43" class="mono" font-size="9.5" font-weight="600" fill="#94A3B8" letter-spacing="0.3">ASYNC PY</text>
+    </g>
+  </g>
+  <g transform="translate(350, 210)">
+    <!-- Switch Socket Shadow & Reactive RGB Underglow -->
+    <rect x="0" y="6" width="154" height="56" rx="11" fill="#020617" opacity="0.65" />
+    <rect class="g-python" x="-2" y="3" width="158" height="60" rx="13" fill="#38BDF8" opacity="0" />
+    <!-- Moving 3D Keycap Top -->
+    <g class="p-python">
+      <!-- 3D Skirt / Side Wall -->
+      <rect x="0" y="4" width="154" height="54" rx="10" fill="#0F172A" stroke="#334155" stroke-width="1" />
+      <!-- Concave Top Dish -->
+      <rect x="4" y="1" width="146" height="47" rx="8" fill="#1E293B" stroke="#475569" stroke-opacity="0.35" stroke-width="1" />
+        <circle cx="140" cy="14" r="3.5" fill="#38BDF8" />
+        <text x="14" y="25" class="sans" font-size="12.5" font-weight="800" fill="#F8FAFC" letter-spacing="0.2">PYTHON</text>
+        <text x="14" y="43" class="mono" font-size="9.5" font-weight="600" fill="#94A3B8" letter-spacing="0.3">NUMPY • AI</text>
+    </g>
+  </g>
+  <g transform="translate(514, 210)">
+    <!-- Switch Socket Shadow & Reactive RGB Underglow -->
+    <rect x="0" y="6" width="158" height="56" rx="11" fill="#020617" opacity="0.65" />
+    <rect class="g-laravel" x="-2" y="3" width="162" height="60" rx="13" fill="#FB7185" opacity="0" />
+    <!-- Moving 3D Keycap Top -->
+    <g class="p-laravel">
+      <!-- 3D Skirt / Side Wall -->
+      <rect x="0" y="4" width="158" height="54" rx="10" fill="#0F172A" stroke="#334155" stroke-width="1" />
+      <!-- Concave Top Dish -->
+      <rect x="4" y="1" width="150" height="47" rx="8" fill="#1E293B" stroke="#475569" stroke-opacity="0.35" stroke-width="1" />
+        <circle cx="144" cy="14" r="3.5" fill="#FB7185" />
+        <text x="14" y="25" class="sans" font-size="12.5" font-weight="800" fill="#F8FAFC" letter-spacing="0.2">LARAVEL</text>
+        <text x="14" y="43" class="mono" font-size="9.5" font-weight="600" fill="#94A3B8" letter-spacing="0.3">MVC • REST</text>
+        <rect x="67.0" y="45" width="24" height="2.5" rx="1.2" fill="#FB7185" opacity="0.85" />
+    </g>
+  </g>
+  <g transform="translate(682, 210)">
+    <!-- Switch Socket Shadow & Reactive RGB Underglow -->
+    <rect x="0" y="6" width="142" height="56" rx="11" fill="#020617" opacity="0.65" />
+    <rect class="g-php" x="-2" y="3" width="146" height="60" rx="13" fill="#818CF8" opacity="0" />
+    <!-- Moving 3D Keycap Top -->
+    <g class="p-php">
+      <!-- 3D Skirt / Side Wall -->
+      <rect x="0" y="4" width="142" height="54" rx="10" fill="#0F172A" stroke="#334155" stroke-width="1" />
+      <!-- Concave Top Dish -->
+      <rect x="4" y="1" width="134" height="47" rx="8" fill="#1E293B" stroke="#475569" stroke-opacity="0.35" stroke-width="1" />
+        <circle cx="128" cy="14" r="3.5" fill="#818CF8" />
+        <text x="14" y="25" class="sans" font-size="12.5" font-weight="800" fill="#F8FAFC" letter-spacing="0.2">PHP 8</text>
+        <text x="14" y="43" class="mono" font-size="9.5" font-weight="600" fill="#94A3B8" letter-spacing="0.3">BACKEND</text>
+    </g>
+  </g>
+  <g transform="translate(834, 210)">
+    <!-- Switch Socket Shadow & Reactive RGB Underglow -->
+    <rect x="0" y="6" width="150" height="56" rx="11" fill="#020617" opacity="0.65" />
+    <rect class="g-node" x="-2" y="3" width="154" height="60" rx="13" fill="#22C55E" opacity="0" />
+    <!-- Moving 3D Keycap Top -->
+    <g class="p-node">
+      <!-- 3D Skirt / Side Wall -->
+      <rect x="0" y="4" width="150" height="54" rx="10" fill="#0F172A" stroke="#334155" stroke-width="1" />
+      <!-- Concave Top Dish -->
+      <rect x="4" y="1" width="142" height="47" rx="8" fill="#1E293B" stroke="#475569" stroke-opacity="0.35" stroke-width="1" />
+        <circle cx="136" cy="14" r="3.5" fill="#22C55E" />
+        <text x="14" y="25" class="sans" font-size="12.5" font-weight="800" fill="#F8FAFC" letter-spacing="0.2">NODE.JS</text>
+        <text x="14" y="43" class="mono" font-size="9.5" font-weight="600" fill="#94A3B8" letter-spacing="0.3">RUNTIME</text>
+        <rect x="63.0" y="45" width="24" height="2.5" rx="1.2" fill="#22C55E" opacity="0.85" />
+    </g>
+  </g>
+  <g transform="translate(994, 210)">
+    <!-- Switch Socket Shadow & Reactive RGB Underglow -->
+    <rect x="0" y="6" width="150" height="56" rx="11" fill="#020617" opacity="0.65" />
+    <rect class="g-sse" x="-2" y="3" width="154" height="60" rx="13" fill="#F59E0B" opacity="0" />
+    <!-- Moving 3D Keycap Top -->
+    <g class="p-sse">
+      <!-- 3D Skirt / Side Wall -->
+      <rect x="0" y="4" width="150" height="54" rx="10" fill="#0F172A" stroke="#334155" stroke-width="1" />
+      <!-- Concave Top Dish -->
+      <rect x="4" y="1" width="142" height="47" rx="8" fill="#1E293B" stroke="#475569" stroke-opacity="0.35" stroke-width="1" />
+        <circle cx="136" cy="14" r="3.5" fill="#F59E0B" />
+        <text x="14" y="25" class="sans" font-size="12.5" font-weight="800" fill="#F8FAFC" letter-spacing="0.2">SSE / JWT</text>
+        <text x="14" y="43" class="mono" font-size="9.5" font-weight="600" fill="#94A3B8" letter-spacing="0.3">REALTIME</text>
+    </g>
+  </g>
+  <g transform="translate(56, 286)">
+    <!-- Switch Socket Shadow & Reactive RGB Underglow -->
+    <rect x="0" y="6" width="134" height="56" rx="11" fill="#020617" opacity="0.65" />
+    <rect class="g-caps" x="-2" y="3" width="138" height="60" rx="13" fill="#64748B" opacity="0" />
+    <!-- Moving 3D Keycap Top -->
+    <g class="p-caps">
+      <!-- 3D Skirt / Side Wall -->
+      <rect x="0" y="4" width="134" height="54" rx="10" fill="#0B1120" stroke="#26334D" stroke-width="1" />
+      <!-- Concave Top Dish -->
+      <rect x="4" y="1" width="126" height="47" rx="8" fill="#141D2E" stroke="#475569" stroke-opacity="0.35" stroke-width="1" />
+        <circle cx="120" cy="14" r="3.5" fill="#64748B" />
+        <text x="14" y="25" class="sans" font-size="12.5" font-weight="800" fill="#F8FAFC" letter-spacing="0.2">CAPS ⇪</text>
+        <text x="14" y="43" class="mono" font-size="9.5" font-weight="600" fill="#94A3B8" letter-spacing="0.3">DATA OPS</text>
+    </g>
+  </g>
+  <g transform="translate(200, 286)">
+    <!-- Switch Socket Shadow & Reactive RGB Underglow -->
+    <rect x="0" y="6" width="146" height="56" rx="11" fill="#020617" opacity="0.65" />
+    <rect class="g-mysql" x="-2" y="3" width="150" height="60" rx="13" fill="#0EA5E9" opacity="0" />
+    <!-- Moving 3D Keycap Top -->
+    <g class="p-mysql">
+      <!-- 3D Skirt / Side Wall -->
+      <rect x="0" y="4" width="146" height="54" rx="10" fill="#0F172A" stroke="#334155" stroke-width="1" />
+      <!-- Concave Top Dish -->
+      <rect x="4" y="1" width="138" height="47" rx="8" fill="#1E293B" stroke="#475569" stroke-opacity="0.35" stroke-width="1" />
+        <circle cx="132" cy="14" r="3.5" fill="#0EA5E9" />
+        <text x="14" y="25" class="sans" font-size="12.5" font-weight="800" fill="#F8FAFC" letter-spacing="0.2">MYSQL 8</text>
+        <text x="14" y="43" class="mono" font-size="9.5" font-weight="600" fill="#94A3B8" letter-spacing="0.3">RELATIONAL</text>
+    </g>
+  </g>
+  <g transform="translate(356, 286)">
+    <!-- Switch Socket Shadow & Reactive RGB Underglow -->
+    <rect x="0" y="6" width="146" height="56" rx="11" fill="#020617" opacity="0.65" />
+    <rect class="g-prisma" x="-2" y="3" width="150" height="60" rx="13" fill="#6366F1" opacity="0" />
+    <!-- Moving 3D Keycap Top -->
+    <g class="p-prisma">
+      <!-- 3D Skirt / Side Wall -->
+      <rect x="0" y="4" width="146" height="54" rx="10" fill="#0F172A" stroke="#334155" stroke-width="1" />
+      <!-- Concave Top Dish -->
+      <rect x="4" y="1" width="138" height="47" rx="8" fill="#1E293B" stroke="#475569" stroke-opacity="0.35" stroke-width="1" />
+        <circle cx="132" cy="14" r="3.5" fill="#6366F1" />
+        <text x="14" y="25" class="sans" font-size="12.5" font-weight="800" fill="#F8FAFC" letter-spacing="0.2">PRISMA</text>
+        <text x="14" y="43" class="mono" font-size="9.5" font-weight="600" fill="#94A3B8" letter-spacing="0.3">ORM SCHEMA</text>
+    </g>
+  </g>
+  <g transform="translate(512, 286)">
+    <!-- Switch Socket Shadow & Reactive RGB Underglow -->
+    <rect x="0" y="6" width="146" height="56" rx="11" fill="#020617" opacity="0.65" />
+    <rect class="g-docker" x="-2" y="3" width="150" height="60" rx="13" fill="#38BDF8" opacity="0" />
+    <!-- Moving 3D Keycap Top -->
+    <g class="p-docker">
+      <!-- 3D Skirt / Side Wall -->
+      <rect x="0" y="4" width="146" height="54" rx="10" fill="#0F172A" stroke="#334155" stroke-width="1" />
+      <!-- Concave Top Dish -->
+      <rect x="4" y="1" width="138" height="47" rx="8" fill="#1E293B" stroke="#475569" stroke-opacity="0.35" stroke-width="1" />
+        <circle cx="132" cy="14" r="3.5" fill="#38BDF8" />
+        <text x="14" y="25" class="sans" font-size="12.5" font-weight="800" fill="#F8FAFC" letter-spacing="0.2">DOCKER</text>
+        <text x="14" y="43" class="mono" font-size="9.5" font-weight="600" fill="#94A3B8" letter-spacing="0.3">CONTAINER</text>
+    </g>
+  </g>
+  <g transform="translate(668, 286)">
+    <!-- Switch Socket Shadow & Reactive RGB Underglow -->
+    <rect x="0" y="6" width="146" height="56" rx="11" fill="#020617" opacity="0.65" />
+    <rect class="g-git" x="-2" y="3" width="150" height="60" rx="13" fill="#F97316" opacity="0" />
+    <!-- Moving 3D Keycap Top -->
+    <g class="p-git">
+      <!-- 3D Skirt / Side Wall -->
+      <rect x="0" y="4" width="146" height="54" rx="10" fill="#0F172A" stroke="#334155" stroke-width="1" />
+      <!-- Concave Top Dish -->
+      <rect x="4" y="1" width="138" height="47" rx="8" fill="#1E293B" stroke="#475569" stroke-opacity="0.35" stroke-width="1" />
+        <circle cx="132" cy="14" r="3.5" fill="#F97316" />
+        <text x="14" y="25" class="sans" font-size="12.5" font-weight="800" fill="#F8FAFC" letter-spacing="0.2">GIT / CI</text>
+        <text x="14" y="43" class="mono" font-size="9.5" font-weight="600" fill="#94A3B8" letter-spacing="0.3">ACTIONS</text>
+    </g>
+  </g>
+  <g transform="translate(824, 286)">
+    <!-- Switch Socket Shadow & Reactive RGB Underglow -->
+    <rect x="0" y="6" width="146" height="56" rx="11" fill="#020617" opacity="0.65" />
+    <rect class="g-fire" x="-2" y="3" width="150" height="60" rx="13" fill="#FBBF24" opacity="0" />
+    <!-- Moving 3D Keycap Top -->
+    <g class="p-fire">
+      <!-- 3D Skirt / Side Wall -->
+      <rect x="0" y="4" width="146" height="54" rx="10" fill="#0F172A" stroke="#334155" stroke-width="1" />
+      <!-- Concave Top Dish -->
+      <rect x="4" y="1" width="138" height="47" rx="8" fill="#1E293B" stroke="#475569" stroke-opacity="0.35" stroke-width="1" />
+        <circle cx="132" cy="14" r="3.5" fill="#FBBF24" />
+        <text x="14" y="25" class="sans" font-size="12.5" font-weight="800" fill="#F8FAFC" letter-spacing="0.2">FIREBASE</text>
+        <text x="14" y="43" class="mono" font-size="9.5" font-weight="600" fill="#94A3B8" letter-spacing="0.3">REALTIME DB</text>
+    </g>
+  </g>
+  <g transform="translate(980, 286)">
+    <!-- Switch Socket Shadow & Reactive RGB Underglow -->
+    <rect x="0" y="6" width="164" height="56" rx="11" fill="#020617" opacity="0.65" />
+    <rect class="g-enter" x="-2" y="3" width="168" height="60" rx="13" fill="#10B981" opacity="0" />
+    <!-- Moving 3D Keycap Top -->
+    <g class="p-enter">
+      <!-- 3D Skirt / Side Wall -->
+      <rect x="0" y="4" width="164" height="54" rx="10" fill="#065F46" stroke="#34D399" stroke-width="1" />
+      <!-- Concave Top Dish -->
+      <rect x="4" y="1" width="156" height="47" rx="8" fill="#059669" stroke="#475569" stroke-opacity="0.35" stroke-width="1" />
+        <circle cx="150" cy="14" r="3.5" fill="#10B981" />
+        <text x="14" y="25" class="sans" font-size="12.5" font-weight="800" fill="#FFFFFF" letter-spacing="0.2">SHIP ↵</text>
+        <text x="14" y="43" class="mono" font-size="9.5" font-weight="600" fill="#D1FAE5" letter-spacing="0.3">PRODUCTION</text>
+    </g>
+  </g>
+  <g transform="translate(56, 362)">
+    <!-- Switch Socket Shadow & Reactive RGB Underglow -->
+    <rect x="0" y="6" width="104" height="56" rx="11" fill="#020617" opacity="0.65" />
+    <rect class="g-ctrl" x="-2" y="3" width="108" height="60" rx="13" fill="#64748B" opacity="0" />
+    <!-- Moving 3D Keycap Top -->
+    <g class="p-ctrl">
+      <!-- 3D Skirt / Side Wall -->
+      <rect x="0" y="4" width="104" height="54" rx="10" fill="#0B1120" stroke="#26334D" stroke-width="1" />
+      <!-- Concave Top Dish -->
+      <rect x="4" y="1" width="96" height="47" rx="8" fill="#141D2E" stroke="#475569" stroke-opacity="0.35" stroke-width="1" />
+        <circle cx="90" cy="14" r="3.5" fill="#64748B" />
+        <text x="14" y="25" class="sans" font-size="12.5" font-weight="800" fill="#F8FAFC" letter-spacing="0.2">CTRL</text>
+        <text x="14" y="43" class="mono" font-size="9.5" font-weight="600" fill="#94A3B8" letter-spacing="0.3">CLEAN</text>
+    </g>
+  </g>
+  <g transform="translate(170, 362)">
+    <!-- Switch Socket Shadow & Reactive RGB Underglow -->
+    <rect x="0" y="6" width="104" height="56" rx="11" fill="#020617" opacity="0.65" />
+    <rect class="g-cmd" x="-2" y="3" width="108" height="60" rx="13" fill="#38BDF8" opacity="0" />
+    <!-- Moving 3D Keycap Top -->
+    <g class="p-cmd">
+      <!-- 3D Skirt / Side Wall -->
+      <rect x="0" y="4" width="104" height="54" rx="10" fill="#0B1120" stroke="#26334D" stroke-width="1" />
+      <!-- Concave Top Dish -->
+      <rect x="4" y="1" width="96" height="47" rx="8" fill="#141D2E" stroke="#475569" stroke-opacity="0.35" stroke-width="1" />
+        <circle cx="90" cy="14" r="3.5" fill="#38BDF8" />
+        <text x="14" y="25" class="sans" font-size="12.5" font-weight="800" fill="#F8FAFC" letter-spacing="0.2">⌘ META</text>
+        <text x="14" y="43" class="mono" font-size="9.5" font-weight="600" fill="#94A3B8" letter-spacing="0.3">CODE</text>
+    </g>
+  </g>
+  <g transform="translate(284, 362)">
+    <!-- Switch Socket Shadow & Reactive RGB Underglow -->
+    <rect x="0" y="6" width="104" height="56" rx="11" fill="#020617" opacity="0.65" />
+    <rect class="g-alt" x="-2" y="3" width="108" height="60" rx="13" fill="#818CF8" opacity="0" />
+    <!-- Moving 3D Keycap Top -->
+    <g class="p-alt">
+      <!-- 3D Skirt / Side Wall -->
+      <rect x="0" y="4" width="104" height="54" rx="10" fill="#0B1120" stroke="#26334D" stroke-width="1" />
+      <!-- Concave Top Dish -->
+      <rect x="4" y="1" width="96" height="47" rx="8" fill="#141D2E" stroke="#475569" stroke-opacity="0.35" stroke-width="1" />
+        <circle cx="90" cy="14" r="3.5" fill="#818CF8" />
+        <text x="14" y="25" class="sans" font-size="12.5" font-weight="800" fill="#F8FAFC" letter-spacing="0.2">ALT</text>
+        <text x="14" y="43" class="mono" font-size="9.5" font-weight="600" fill="#94A3B8" letter-spacing="0.3">UX</text>
+    </g>
+  </g>
+  <g transform="translate(398, 362)">
+    <!-- Switch Socket Shadow & Reactive RGB Underglow -->
+    <rect x="0" y="6" width="464" height="56" rx="11" fill="#020617" opacity="0.65" />
+    <rect class="g-space" x="-2" y="3" width="468" height="60" rx="13" fill="#38BDF8" opacity="0" />
+    <!-- Moving 3D Keycap Top -->
+    <g class="p-space">
+      <!-- 3D Skirt / Side Wall -->
+      <rect x="0" y="4" width="464" height="54" rx="10" fill="#0F172A" stroke="#38BDF8" stroke-width="1" />
+      <!-- Concave Top Dish -->
+      <rect x="4" y="1" width="456" height="47" rx="8" fill="#1E293B" stroke="#475569" stroke-opacity="0.35" stroke-width="1" />
+        <rect x="64" y="23" width="336" height="3.5" rx="1.75" fill="url(#spaceRgb)" opacity="0.9" />
+        <text x="232.0" y="42" text-anchor="middle" class="mono" font-size="11.5" font-weight="700" fill="#F8FAFC" letter-spacing="0.8">⚡ AJI MUKTI LAKSONO  •  FULL-STACK DECK</text>
+    </g>
+  </g>
+  <g transform="translate(872, 362)">
+    <!-- Switch Socket Shadow & Reactive RGB Underglow -->
+    <rect x="0" y="6" width="94" height="56" rx="11" fill="#020617" opacity="0.65" />
+    <rect class="g-fn" x="-2" y="3" width="98" height="60" rx="13" fill="#C084FC" opacity="0" />
+    <!-- Moving 3D Keycap Top -->
+    <g class="p-fn">
+      <!-- 3D Skirt / Side Wall -->
+      <rect x="0" y="4" width="94" height="54" rx="10" fill="#0B1120" stroke="#26334D" stroke-width="1" />
+      <!-- Concave Top Dish -->
+      <rect x="4" y="1" width="86" height="47" rx="8" fill="#141D2E" stroke="#475569" stroke-opacity="0.35" stroke-width="1" />
+        <circle cx="80" cy="14" r="3.5" fill="#C084FC" />
+        <text x="14" y="25" class="sans" font-size="12.5" font-weight="800" fill="#F8FAFC" letter-spacing="0.2">FN</text>
+        <text x="14" y="43" class="mono" font-size="9.5" font-weight="600" fill="#94A3B8" letter-spacing="0.3">AI</text>
+    </g>
+  </g>
+  <g transform="translate(976, 362)">
+    <!-- Switch Socket Shadow & Reactive RGB Underglow -->
+    <rect x="0" y="6" width="94" height="56" rx="11" fill="#020617" opacity="0.65" />
+    <rect class="g-spec" x="-2" y="3" width="98" height="60" rx="13" fill="#10B981" opacity="0" />
+    <!-- Moving 3D Keycap Top -->
+    <g class="p-spec">
+      <!-- 3D Skirt / Side Wall -->
+      <rect x="0" y="4" width="94" height="54" rx="10" fill="#0B1120" stroke="#26334D" stroke-width="1" />
+      <!-- Concave Top Dish -->
+      <rect x="4" y="1" width="86" height="47" rx="8" fill="#141D2E" stroke="#475569" stroke-opacity="0.35" stroke-width="1" />
+        <circle cx="80" cy="14" r="3.5" fill="#10B981" />
+        <text x="14" y="25" class="sans" font-size="12.5" font-weight="800" fill="#F8FAFC" letter-spacing="0.2">PYTEST</text>
+        <text x="14" y="43" class="mono" font-size="9.5" font-weight="600" fill="#94A3B8" letter-spacing="0.3">QA</text>
+    </g>
+  </g>
+  <g transform="translate(1080, 362)">
+    <!-- Switch Socket Shadow & Reactive RGB Underglow -->
+    <rect x="0" y="6" width="64" height="56" rx="11" fill="#020617" opacity="0.65" />
+    <rect class="g-arr" x="-2" y="3" width="68" height="60" rx="13" fill="#38BDF8" opacity="0" />
+    <!-- Moving 3D Keycap Top -->
+    <g class="p-arr">
+      <!-- 3D Skirt / Side Wall -->
+      <rect x="0" y="4" width="64" height="54" rx="10" fill="#0B1120" stroke="#26334D" stroke-width="1" />
+      <!-- Concave Top Dish -->
+      <rect x="4" y="1" width="56" height="47" rx="8" fill="#141D2E" stroke="#475569" stroke-opacity="0.35" stroke-width="1" />
+        <text x="32.0" y="26" text-anchor="middle" class="sans" font-size="11.5" font-weight="800" fill="#F8FAFC">◀ ▼ ▶</text>
+        <text x="32.0" y="43" text-anchor="middle" class="mono" font-size="9" font-weight="600" fill="#94A3B8">NAV</text>
+    </g>
+  </g>
+</svg>

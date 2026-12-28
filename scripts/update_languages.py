@@ -95,17 +95,28 @@ def render_svg(out_path: Path, repo_count: int, pcts: dict, dark: bool):
       <stop offset="0%" stop-color="{bg1}" />
       <stop offset="100%" stop-color="{bg2}" />
     </linearGradient>
+    <linearGradient id="shimmerGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0" />
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </linearGradient>
   </defs>
   <style>
     .sans {{ font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }}
     .mono {{ font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace; }}
+    @keyframes barShimmer {{ 0% {{ transform: translateX(-140px); }} 100% {{ transform: translateX(560px); }} }}
+    @keyframes syncPulse {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.3; }} }}
+    .shimmer {{ animation: barShimmer 3.8s ease-in-out infinite; }}
+    .sync-dot {{ animation: syncPulse 2s ease-in-out infinite; }}
   </style>
   <rect x="1" y="1" width="538" height="213" rx="14" fill="url(#cardBg)" stroke="{stroke}" stroke-width="1.5" />
   <text x="26" y="36" class="sans" font-size="16" font-weight="700" fill="{title_col}">Language Telemetry &amp; Stack Footprint</text>
+  <circle class="sync-dot" cx="404" cy="31" r="4" fill="#10B981" />
   <text x="514" y="36" text-anchor="end" class="mono" font-size="11.5" font-weight="600" fill="{accent}">{repo_count} PUBLIC REPOS</text>
   <clipPath id="barClip"><rect x="26" y="54" width="488" height="12" rx="6" /></clipPath>
   <g clip-path="url(#barClip)">
 {chr(10).join(rects)}
+    <g class="shimmer"><rect x="0" y="54" width="120" height="12" fill="url(#shimmerGrad)" /></g>
   </g>
   <g transform="translate(26, 94)" class="sans" font-size="13">
 {chr(10).join(legends)}

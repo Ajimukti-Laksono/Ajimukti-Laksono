@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 44" width="100%" height="100%" role="img" aria-label="Live Engineering Tech Talk Ticker">
+  <defs>
+    <linearGradient id="fadeLeft" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F1F5F9" stop-opacity="1" />
+      <stop offset="100%" stop-color="#F1F5F9" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="fadeRight" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F1F5F9" stop-opacity="0" />
+      <stop offset="100%" stop-color="#F1F5F9" stop-opacity="1" />
+    </linearGradient>
+    <clipPath id="tickerClip">
+      <rect x="2" y="2" width="1196" height="40" rx="12" />
+    </clipPath>
+  </defs>
+  <style>
+    .mono { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace; }
+    @keyframes scrollTicker {
+      0% { transform: translateX(0px); }
+      100% { transform: translateX(-1680px); }
+    }
+    .marquee { animation: scrollTicker 26s linear infinite; }
+  </style>
+
+  <rect x="1" y="1" width="1198" height="42" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.2" />
+  <g clip-path="url(#tickerClip)">
+    <g class="marquee">
+      <text x="24" y="27" class="mono" font-size="12.5" fill="#334155" letter-spacing="0.4"><tspan fill="#0284C7" font-weight="700">⚡ TECH TALK</tspan>  •  REACT 18 &amp; NEXT.JS 14 ARCHITECTURE  •  <tspan fill="#059669" font-weight="600">ARAS DECISION SUPPORT (NUMPY + FASTAPI)</tspan>  •  REAL-TIME GITHUB TELEMETRY VIA SSE &amp; WEBHOOKS  •  <tspan fill="#4F46E5" font-weight="600">38-PROVINCE BPS GEOSPATIAL ANALYTICS</tspan>  •  OMNICHANNEL BATIK POS &amp; E-COMMERCE SYNC  •  CLEAN CODE &amp; AI-ASSISTED WORKFLOWS  •  </text>
+      <text x="1704" y="27" class="mono" font-size="12.5" fill="#334155" letter-spacing="0.4"><tspan fill="#0284C7" font-weight="700">⚡ TECH TALK</tspan>  •  REACT 18 &amp; NEXT.JS 14 ARCHITECTURE  •  <tspan fill="#059669" font-weight="600">ARAS DECISION SUPPORT (NUMPY + FASTAPI)</tspan>  •  REAL-TIME GITHUB TELEMETRY VIA SSE &amp; WEBHOOKS  •  <tspan fill="#4F46E5" font-weight="600">38-PROVINCE BPS GEOSPATIAL ANALYTICS</tspan>  •  OMNICHANNEL BATIK POS &amp; E-COMMERCE SYNC  •  CLEAN CODE &amp; AI-ASSISTED WORKFLOWS  •  </text>
+    </g>
+    <rect x="2" y="2" width="64" height="40" fill="url(#fadeLeft)" />
+    <rect x="1134" y="2" width="64" height="40" fill="url(#fadeRight)" />
+  </g>
+</svg>

@@ -6,10 +6,16 @@
   <img alt="Aji Mukti Laksono — Software Engineer & Full-Stack Web Developer" src="./assets/hero-dark.svg" width="100%" />
 </picture>
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/tech-ticker-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/tech-ticker-light.svg" />
+  <img alt="Live Engineering Tech Talk Ticker" src="./assets/tech-ticker-dark.svg" width="100%" />
+</picture>
+
 <br />
 
 <a href="https://readme-typing-svg.demolab.com">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=15&duration=3200&pause=1200&color=38BDF8&center=true&vCenter=true&width=720&height=34&lines=Full-Stack+Web+Engineering+%E2%80%A2+React+%26+Next.js+%E2%80%A2+TypeScript;Decoupled+REST+APIs+%26+Real-Time+Systems+%E2%80%A2+FastAPI+%26+Laravel;Data-Driven+Dashboards+%26+Decision+Support+Architectures" alt="Typing Highlights" />
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=15&duration=3000&pause=1000&color=38BDF8&center=true&vCenter=true&width=760&height=34&lines=%E2%8C%A8%EF%B8%8F+Full-Stack+Web+Engineering+%E2%80%A2+React+18+%26+Next.js+14+%E2%80%A2+TypeScript;%E2%9A%A1+Decoupled+REST+APIs+%26+Real-Time+SSE+%E2%80%A2+FastAPI+%26+Laravel;%F0%9F%A7%A0+Algorithmic+Decision+Support+(ARAS)+%26+Geospatial+Analytics" alt="Typing Highlights" />
 </a>
 
 <p align="center">
@@ -42,17 +48,25 @@ I am **Aji Mukti Laksono, S.Kom**, a **Software Engineer & Full-Stack Web Develo
 
 ---
 
-### 🛠️ Tech Stack & Tooling
+### ⌨️ Tactile Tech Deck & Live Tech Talk
 
 <div align="center">
-  <img src="https://skillicons.dev/icons?i=react,nextjs,ts,js,tailwind,vite,html,css&perline=8" alt="Frontend Stack" />
-  <br />
-  <img src="https://skillicons.dev/icons?i=py,fastapi,php,laravel,nodejs,mysql,sqlite,prisma&perline=8" alt="Backend and Database Stack" />
-  <br />
-  <img src="https://skillicons.dev/icons?i=git,github,docker,vscode,postman,figma,vercel&perline=7" alt="DevOps and Tools" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/tech-keyboard-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/tech-keyboard-light.svg" />
+    <img alt="Animated Mechanical Keyboard Tech Stack & Live Tech Talk Console" src="./assets/tech-keyboard-dark.svg" width="100%" />
+  </picture>
 </div>
 
 <br />
+
+<div align="center">
+  <img src="https://skillicons.dev/icons?i=react,nextjs,ts,js,tailwind,vite,py,fastapi,php,laravel,nodejs,mysql,prisma,docker,git&perline=15" alt="Tech Stack Icons" />
+</div>
+
+<details>
+  <summary><strong>🔎 View Complete Stack &amp; Architectural Matrix</strong></summary>
+  <br />
 
 | Domain | Core Technologies & Capabilities |
 | :--- | :--- |
@@ -60,6 +74,8 @@ I am **Aji Mukti Laksono, S.Kom**, a **Software Engineer & Full-Stack Web Develo
 | **Backend & APIs** | `Python` · `FastAPI` · `PHP` · `Laravel` · `CodeIgniter 4` · `Node.js` · `RESTful APIs` · `Server-Sent Events (SSE)` · `JWT Auth` |
 | **Data & Persistence** | `MySQL 8` · `SQLite` · `SQLAlchemy 2.0` · `Alembic` · `Prisma ORM` · `Firebase` · `NumPy` · `SheetJS / PDF Reporting` |
 | **Workflow & Cloud** | `Git & GitHub Actions` · `Docker` · `Vercel` · `Postman` · `Pytest` · `Figma UI/UX` · `Microsoft Azure & Fabric Fundamentals` |
+
+</details>
 
 ---
 

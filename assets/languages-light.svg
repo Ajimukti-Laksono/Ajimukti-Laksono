@@ -1,34 +1,50 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 215" width="100%" height="100%" role="img" aria-label="Top Languages Across Public Repositories">
   <defs>
-    <linearGradient id="cardBgLight" x1="0%" y1="0%" x2="100%" y2="100%">
+    <linearGradient id="cardBg" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#FFFFFF" />
       <stop offset="100%" stop-color="#F8FAFC" />
     </linearGradient>
+    <linearGradient id="shimmerGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0" />
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </linearGradient>
+    <clipPath id="barClip">
+      <rect x="26" y="54" width="488" height="12" rx="6" />
+    </clipPath>
   </defs>
   <style>
     .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
     .mono { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace; }
+    @keyframes barShimmer {
+      0% { transform: translateX(-140px); }
+      100% { transform: translateX(560px); }
+    }
+    @keyframes syncPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+    .shimmer { animation: barShimmer 3.8s ease-in-out infinite; }
+    .sync-dot { animation: syncPulse 2s ease-in-out infinite; }
   </style>
 
-  <rect x="1" y="1" width="538" height="213" rx="14" fill="url(#cardBgLight)" stroke="#CBD5E1" stroke-width="1.5" />
+  <rect x="1" y="1" width="538" height="213" rx="14" fill="url(#cardBg)" stroke="#CBD5E1" stroke-width="1.5" />
 
-  <!-- Title Row -->
   <text x="26" y="36" class="sans" font-size="16" font-weight="700" fill="#0F172A">Language Telemetry &amp; Stack Footprint</text>
+  <circle class="sync-dot" cx="404" cy="31" r="4" fill="#10B981" />
   <text x="514" y="36" text-anchor="end" class="mono" font-size="11.5" font-weight="600" fill="#0284C7">12 PUBLIC REPOS</text>
 
-  <!-- Stacked Progress Bar (Total width = 488px, x=26..514) -->
-  <clipPath id="barClipLight">
-    <rect x="26" y="54" width="488" height="12" rx="6" />
-  </clipPath>
-  <g clip-path="url(#barClipLight)">
+  <g clip-path="url(#barClip)">
     <rect x="26" y="54" width="202.5" height="12" fill="#EAB308" />
     <rect x="229.5" y="54" width="121.5" height="12" fill="#6366F1" />
     <rect x="352" y="54" width="86.9" height="12" fill="#0284C7" />
     <rect x="439.9" y="54" width="46.8" height="12" fill="#059669" />
     <rect x="487.7" y="54" width="27" height="12" fill="#9333EA" />
+    <g class="shimmer">
+      <rect x="0" y="54" width="120" height="12" fill="url(#shimmerGrad)" />
+    </g>
   </g>
 
-  <!-- Legend Grid (2 Columns x 3 Rows) -->
   <g transform="translate(26, 94)" class="sans" font-size="13">
     <circle cx="6" cy="0" r="5" fill="#EAB308" />
     <text x="20" y="4" font-weight="600" fill="#1E293B">JavaScript (ES6+)</text>
@@ -50,11 +66,11 @@
     <text x="20" y="72" font-weight="600" fill="#1E293B">CSS / HTML / Docker</text>
     <text x="220" y="72" text-anchor="end" class="mono" font-size="12" fill="#475569">6.2%</text>
 
-    <rect x="256" y="56" width="232" height="24" rx="6" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1" />
+    <rect x="256" y="56" width="232" height="24" rx="6" fill="#F1F5F9" />
     <text x="372" y="72" text-anchor="middle" class="mono" font-size="11" font-weight="600" fill="#0284C7">Full-Stack  •  REST  •  SSE</text>
   </g>
 
   <line x1="26" y1="184" x2="514" y2="184" stroke="#E2E8F0" stroke-width="1" />
-  <text x="26" y="201" class="mono" font-size="10.5" fill="#64748B">Auto-synced via GitHub GraphQL API</text>
+  <text x="26" y="201" class="mono" font-size="10.5" fill="#64748B">Live GraphQL Sync  •  Active Telemetry</text>
   <text x="514" y="201" text-anchor="end" class="mono" font-size="10.5" fill="#64748B">@Ajimukti-Laksono</text>
 </svg>
